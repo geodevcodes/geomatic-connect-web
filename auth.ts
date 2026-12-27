@@ -150,7 +150,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   ----------------------------- */
 
   callbacks: {
-    async jwt({ token, user, account, profile }) {
+    async jwt({ token, user, account }) {
       /* -----------------------------
          Initial Login
       ----------------------------- */
@@ -175,10 +175,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           const res = await axios.post(
             `${process.env.NEXT_PUBLIC_BASEURL}/auth/google-login`,
             {
-              email: profile?.email,
-              name: profile?.name,
-              picture: profile?.picture,
-              googleId: profile?.sub,
+              // The backend verifies this token with Google.
+              idToken: account.id_token,
             },
           );
 
@@ -202,10 +200,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           const res = await axios.post(
             `${process.env.NEXT_PUBLIC_BASEURL}/auth/github-login`,
             {
-              email: profile?.email,
-              name: profile?.name,
-              picture: profile?.picture,
-              githubId: profile?.id?.toString(),
+              // The backend verifies this token with GitHub.
+              accessToken: account.access_token,
             },
           );
 
